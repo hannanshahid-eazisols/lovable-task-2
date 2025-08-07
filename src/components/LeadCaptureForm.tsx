@@ -28,22 +28,26 @@ export const LeadCaptureForm = () => {
     if (errors.length === 0) {
       // Save to database
 try {
-  const { error: emailError } = await supabase.functions.invoke('send-confirmation', {
-    body: {
-      name: formData.name,
-      email: formData.email,
-      industry: formData.industry,
-    },
-  });
+  const { data, error } = await supabase
+    .from('leads') // Replace with your actual table name
+    .insert([
+      {
+        name: formData.name,
+        email: formData.email,
+        industry: formData.industry,
+      }
+    ])
+    .select(); // or .select('*') to select all fields
 
-  if (emailError) {
-    console.error('Error sending confirmation email:', emailError);
+  if (error) {
+    console.error('Error inserting data into Supabase:', error);
   } else {
-    console.log('Confirmation email sent successfully');
+    console.log('Data inserted and returned successfully:', data);
   }
-} catch (emailError) {
-  console.error('Error calling email function:', emailError);
+} catch (insertError) {
+  console.error('Unexpected error during insertion:', insertError);
 }
+
 
       // Send confirmation email
       try {

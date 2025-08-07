@@ -1,4 +1,9 @@
 # Welcome to your Lovable project
+# Issue:
+The lead capture form was only sending confirmation emails via a Supabase Edge Function.
+However, it was not storing the lead data in the Supabase database.
+I have make a simple function for storing the leads data in the supabase.
+# file path (src/componets/LeadCaptureForm.tsx)
 
 ## Project info
 
